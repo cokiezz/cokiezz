@@ -3,7 +3,7 @@ import numpy as np
 
 def detect_anomalies(data, channel_types):
 
-    # Итоговые счётчики
+    #итоговые счётчики
     results = {
         "total": 0,
         "sensor": 0,
@@ -27,7 +27,7 @@ def detect_anomalies(data, channel_types):
             "end": end
         })
 
-    # Проверяем размерность массива
+    #проверяем размерность массива
     if data.ndim == 1:
         data = data.reshape(-1, 1)
 
@@ -40,7 +40,7 @@ def detect_anomalies(data, channel_types):
 
         valid = np.isfinite(values)
 
-        # 1. Пропуски и бесконечные значения
+        # 1.пропуски и бесконечные значения
         for start, end in find_segments(~valid):
             add_event(
                 "communication", channel, start, end
@@ -53,14 +53,14 @@ def detect_anomalies(data, channel_types):
 
         median = np.median(clean)
 
-        # Устойчивая оценка разброса
+        #устойчивая оценка разброса
         mad = np.median(np.abs(clean - median))
         sigma = 1.4826 * mad
 
         if sigma < 1e-8:
             sigma = max(np.std(clean), 1e-8)
 
-        # 2. Поиск резких выбросов
+        # 2.поиск резких выбросов
         spikes = valid & (
             np.abs(values - median) > 5 * sigma
         )
@@ -77,7 +77,7 @@ def detect_anomalies(data, channel_types):
         for start, end in find_segments(spikes):
             add_event(category, channel, start, end)
 
-        # 3. Поиск залипания датчика
+        # 3.поиск залипания датчика
         same = np.zeros(len(values), dtype=bool)
 
         same[1:] = (
@@ -91,7 +91,7 @@ def detect_anomalies(data, channel_types):
                     "sensor", channel, start - 1, end
                 )
 
-        # 4. Поиск постепенного дрейфа
+        # 4.поиск постепенного дрейфа
         window = 50
 
         for start in range(0, len(values) - window + 1, window):
