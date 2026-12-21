@@ -27,7 +27,6 @@ def selc_file():
 
 #заголовок
 label = tkinter.Label(window, text="Выберите файл базы данных", font=("Courier New", 14))
-label.place(relx = 0.3, rely = 0.75, relwidth = 0.4, relheight = 0.1)
 label.pack(pady=20)
 
 # Поле для пути к файлу
