@@ -19,7 +19,7 @@ frame.place(relwidth = 1, relheight = 1)
 def selc_file():
     file = filedialog.askopenfilename(
         title = "Выберите файл базы данных",
-        filetypes=[("NumPy файлы", "*.csv")]
+        filetypes=[("NumPy файлы", "*.npy")]
     )
     if file:
         file_entry.delete(0, tkinter.END)
